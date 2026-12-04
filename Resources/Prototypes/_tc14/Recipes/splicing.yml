@@ -1,0 +1,168 @@
+- type: seedSplice
+  id: AmbrosiaVulgarisSeeds
+  seed1: AppleSeeds
+  seed2: SugarcaneSeeds
+  outputSeed: AmbrosiaVulgarisSeeds
+
+- type: seedSplice
+  id: AppleSeeds
+  seed1: TowercapSeeds
+  seed2: TowercapSeeds
+  outputSeed: AppleSeeds
+
+- type: seedSplice
+  id: BananaSeeds
+  seed1: AppleSeeds
+  seed2: TowercapSeeds
+  outputSeed: BananaSeeds
+
+- type: seedSplice
+  id: BerrySeeds
+  seed1: AppleSeeds
+  seed2: AppleSeeds
+  outputSeed: BerrySeeds
+
+- type: seedSplice
+  id: CabbageSeeds
+  seed1: OnionSeeds
+  seed2: OnionSeeds
+  outputSeed: CabbageSeeds
+
+- type: seedSplice
+  id: ChanterelleSeeds
+  seed1: CarrotSeeds
+  seed2: CarrotSeeds
+  outputSeed: ChanterelleSeeds
+
+- type: seedSplice
+  id: CherrySeeds
+  seed1: BerrySeeds
+  seed2: TowercapSeeds
+  outputSeed: CherrySeeds
+
+- type: seedSplice
+  id: ChiliSeeds
+  seed1: OnionSeeds
+  seed2: GarlicSeeds
+  outputSeed: ChiliSeeds
+
+- type: seedSplice
+  id: CocoaSeeds
+  seed1: SugarcaneSeeds
+  seed2: TowercapSeeds
+  outputSeed: CocoaSeeds
+
+- type: seedSplice
+  id: CoffeeSeeds
+  seed1: OnionSeeds
+  seed2: TowercapSeeds
+  outputSeed: CoffeeSeeds
+
+- type: seedSplice
+  id: EggplantSeeds
+  seed1: GarlicSeeds
+  seed2: PotatoSeeds
+  outputSeed: EggplantSeeds
+
+- type: seedSplice
+  id: GalaxythistleSeeds
+  seed1: EggplantSeeds
+  seed2: EggplantSeeds
+  outputSeed: GalaxythistleSeeds
+
+- type: seedSplice
+  id: GrapeSeeds
+  seed1: BerrySeeds
+  seed2: EggplantSeeds
+  outputSeed: GrapeSeeds
+
+- type: seedSplice
+  id: PineappleSeeds
+  seed1: TowercapSeeds
+  seed2: AppleSeeds
+  outputSeed: PineappleSeeds
+
+- type: seedSplice
+  id: LingzhiSeeds
+  seed1: SugarcaneSeeds
+  seed2: GarlicSeeds
+  outputSeed: LingzhiSeeds
+
+- type: seedSplice
+  id: OatSeeds
+  seed1: WheatSeeds
+  seed2: WheatSeeds
+  outputSeed: OatSeeds
+
+- type: seedSplice
+  id: OnionSeeds
+  seed1: GarlicSeeds
+  seed2: GarlicSeeds
+  outputSeed: OnionSeeds
+
+- type: seedSplice
+  id: OnionRedSeeds
+  seed1: GarlicSeeds
+  seed2: PoppySeeds
+  outputSeed: OnionRedSeeds
+
+- type: seedSplice
+  id: OrangeSeeds
+  seed1: AppleSeeds
+  seed2: PoppySeeds
+  outputSeed: OrangeSeeds
+
+- type: seedSplice
+  id: PeaSeeds
+  seed1: GarlicSeeds
+  seed2: WheatSeeds
+  outputSeed: PeaSeeds
+
+- type: seedSplice
+  id: PumpkinSeeds
+  seed1: PotatoSeeds
+  seed2: OnionSeeds
+  outputSeed: PumpkinSeeds
+
+- type: seedSplice
+  id: RiceSeeds
+  seed1: WheatSeeds
+  seed2: OatSeeds
+  outputSeed: RiceSeeds
+
+- type: seedSplice
+  id: SoybeanSeeds
+  seed1: OatSeeds
+  seed2: SugarcaneSeeds
+  outputSeed: SoybeanSeeds
+
+- type: seedSplice
+  id: SugarcaneSeeds
+  seed1: AppleSeeds
+  seed2: BerrySeeds
+  outputSeed: SugarcaneSeeds
+
+- type: seedSplice
+  id: TeaPlantSeeds
+  seed1: SugarcaneSeeds
+  seed2: CottonSeeds
+  outputSeed: TeaPlantSeeds
+
+- type: seedSplice
+  id: WatermelonSeeds
+  seed1: PumpkinSeeds
+  seed2: AppleSeeds
+  outputSeed: WatermelonSeeds
+
+- type: seedSplice
+  id: BungoSeeds
+  seed1: NettleSeeds
+  seed2: NettleSeeds
+  outputSeed: BungoSeeds
+
+- type: seedSplice
+  id: FlyAmanitaSeeds
+  seed1: NettleSeeds
+  seed2: AmbrosiaVulgarisSeeds
+  outputSeed: FlyAmanitaSeeds
+
