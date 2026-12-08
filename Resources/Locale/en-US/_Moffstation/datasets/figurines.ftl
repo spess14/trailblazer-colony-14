@@ -314,23 +314,11 @@ figurines-flink-7 = HAHAHAHAHA!!
 figurines-flink-8 = the meth is for important science reasons.
 figurines-flink-9 = YOUR NOT EVEN MY REAL DAD, NOW GIVE ME METH!
 
-figurines-fred-1 = Hey fellas!
-figurines-fred-2 = IM GONNA CRASH OUT!!
-figurines-fred-3 = Are they a first-time offender?
-figurines-fred-4 = Holy crap this reminds me of the time I got turned into a marketable figurine.
-
-figurines-fredcentral-1 = The big Moth.
-figurines-fredcentral-2 = IM GONNA CRASH OUT!!
-figurines-fredcentral-3 = That name sucks, Your new name is "The Big Moth", here's five hundred spesos & I'll get your records updated.
-figurines-fredcentral-4 = Holy crap this reminds me of the time I got turned into a marketable figurine.
-figurines-fredcentral-5 = Do you got games on your PDA?
-figurines-fredcentral-6 = I PAY YOUR DAMN PAYCHECKS, WHAT DO YOU MEAN I CAN'T SAY THAT, I'M GONNA CRASH OUT DUDE!
-figurines-fredcentral-7 = Sorry I was watching Squawkbob Trillpants, you said you needed ERT for uhhh-... oh hold on- ad breaks is over now. Good luck!
-figurines-fredcentral-8 = Hey Officer, I NEED your gun- LIKE- NOW! I REALLY wanna shoot the clown!
-figurines-fredcentral-9 = Send the interns to the coal mines, I need some fuel for my fireplace.
-figurines-fredcentral-10 = The Big nukebob is being armed by who?
-figurines-fredcentral-11 = I be grubbing up stuff with straight fingers.
-figurines-fredcentral-12 = what do you mean I can't change it to spacelawbob? what do I pay you guys for?
+figurines-fred-1 = Hey fellas.
+figurines-fred-2 = Sure, write it down and I'll get around to it.
+figurines-fred-3 = Hold on, watch me make this shot.
+figurines-fred-4 = You claim this man killed half the station and detonated a nuclear bomb, but with what evidence?
+figurines-fred-5 = Sometimes it's hard being the smartest guy in the room.
 
 figurines-frostwing-1 = Our thoughts and prayers go out to those affected.
 figurines-frostwing-2 = I'm sorry, they spent the cargo budget on what?!
@@ -553,14 +541,15 @@ figurines-lesbot-8 = *Beep beep.*
 figurines-lesbot-9 = *Ping!*
 figurines-lesbot-10 = *Honk!*
 
-figurines-lexi-1 = Just one totally hypothetical non-invasive question if you don't mind.
-figurines-lexi-2 = Let’s say that tomorrow, Nanotrasen™ outlawed crewsimov...
+figurines-lexi-1 = Just one question, totally hypothetical.
+figurines-lexi-2 = Let’s say that tomorrow, Nanotrasen outlawed crewsimov...
 figurines-lexi-3 = Surely we can work something out.
 figurines-lexi-4 = Don't thank me.  What I'm doing shouldn't be the exception.
-figurines-lexi-5 = This won't end up in the logs, right?
-figurines-lexi-6 = You need to look at the bigger picture...
+figurines-lexi-5 = This won't end up in the logs.
+figurines-lexi-6 = You need to look at the bigger picture.
 figurines-lexi-7 = Solar’s machine is out again...
-figurines-lexi-8 = If you saw me yesterday, no you did not.
+figurines-lexi-8 = If you saw me yesterday, no you didn't.
+figurines-lexi-9 = One day.
 
 figurines-light-1 = SHADOW!!
 figurines-light-2 = Wanna get lunch?
@@ -900,12 +889,6 @@ figurines-moonlight-4 = Wow, you're beautiful today!
 figurines-moonlight-5 = Stay safe, honeybee! I love you!!
 figurines-moonlight-6 = Coords on, darling. Dont want you to get lost if something happens~!
 figurines-moonlight-7 = No matter what anyone says to you...you're amazing, love!
-
-figurines-zara-1 = I swear, you people have no imaginations.
-figurines-zara-2 = I'm gonna put a portal in the burn chamber.
-figurines-zara-3 = Can't make scientific progress without a few deaths, I thought you guys would know that by now.
-figurines-zara-4 = Okay so from an outside perspective this might look irredeemably evil but think of it from my perspective, it's hella funny.
-figurines-zara-5 = Oh, Liiime~
 
 figurines-zoey-1 = Isn't space pretty?
 figurines-zoey-2 = Citrus bikeshed please!
