@@ -17,12 +17,12 @@
   name: salvage specialist's jumpsuit
   description: It's a snappy jumpsuit with a sturdy set of overalls. It's very dirty.
   components:
-  # Moff Start - Cargo Outfits
+  # Moffstation - Start
   - type: Sprite
-    sprite: _Moffstation/Clothing/Uniforms/Jumpsuit/salvage-overalls.rsi
+    sprite: _Moffstation/Clothing/Uniforms/Jumpsuit/salvage-overalls.rsi # Moffstation
   - type: Clothing
-    sprite: _Moffstation/Clothing/Uniforms/Jumpsuit/salvage-overalls.rsi
-  # Moff End
+    sprite: _Moffstation/Clothing/Uniforms/Jumpsuit/salvage-overalls.rsi # Moffstation
+# Moffstation - End
 
 - type: entity
   parent: [ClothingUniformBase, BaseCommandContraband]
