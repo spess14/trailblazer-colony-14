@@ -10,6 +10,7 @@
       moles:
         Nitrogen: 2.051379050
       temperature: 293.15
+      immutable: true
     isInfinite: true
   - type: Sprite
     sprite: _tc14/Clothing/SuitStorage/gasrecycler.rsi
