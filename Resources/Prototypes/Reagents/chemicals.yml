@@ -51,6 +51,19 @@
   desc: reagent-desc-ash
   physicalDesc: reagent-physical-desc-powdery
   color: white
+  # TC14 - Begin - ash is a fertilizer
+  plantMetabolism:
+  - !type:PlantAdjustNutrition
+    amount: 3
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:Satiate
+        satiationType: Hunger
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Plant ]
+  # TC14 - End
 
 - type: reagent
   id: Lye

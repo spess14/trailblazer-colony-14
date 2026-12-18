@@ -8,7 +8,7 @@
   physicalDesc: reagent-physical-desc-thick
   plantMetabolism:
     - !type:PlantAdjustNutrition
-      amount: 2
+      amount: 5 # TC14 - buff EZ nutrient
   metabolisms:
     Digestion:
       effects:

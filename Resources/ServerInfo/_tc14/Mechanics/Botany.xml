@@ -2,6 +2,14 @@
   # Botany
   There are some new tools for botanists to enjoy.
 
+  ## Nutrients
+
+  <Box>
+    <GuideEntityEmbed Entity="Ash"/>
+  </Box>
+
+  Ash serves as a fertilizer and provides nutrients to plants, though less than EZ nutrient.
+
   ## Seed Splicer
 
   <Box>
