@@ -19,7 +19,7 @@ namespace Content.IntegrationTests.Tests.Fluids;
 public sealed class FluidSpill : GameTest
 {
     private static readonly EntProtoId WallReinforced = "WallReinforced";
-    private static readonly ProtoId<ReagentPrototype> SpilledReagent = "Blood";
+    private static readonly ProtoId<ReagentPrototype> SpilledReagent = "BloodThatDoesNotEvaporate"; // TC14 - fix tests
 
     [SidedDependency(Side.Server)] private PuddleSystem _sPuddleSystem = null!;
     [SidedDependency(Side.Server)] private SharedMapSystem _sMapSystem = null!;
