@@ -1,3 +1,6 @@
+using System.Linq;
+using System.Numerics;
+using Content.Shared._Moffstation.Extensions;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
@@ -20,17 +23,10 @@ public sealed partial class RRDSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedRoofSystem _roof = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private EntityQuery<IsRoofComponent> _roofQuery;
 
-    /// <inheritdoc/>
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RRDComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<RRDComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<RRDComponent, ActivateInWorldEvent>(OnActivateInWorld);
-    }
-
+    [SubscribeLocalEvent]
     private void OnActivateInWorld(EntityUid uid, RRDComponent component, ref ActivateInWorldEvent args)
     {
         if (args.Handled)
@@ -38,7 +34,7 @@ public sealed partial class RRDSystem : EntitySystem
 
         component.IsPlacingRoof = !component.IsPlacingRoof;
         var message = component.IsPlacingRoof ? Loc.GetString("rrd-now-placing") : Loc.GetString("rrd-now-removing");
-        _popup.PopupClient(message, uid, args.User);
+        _popup.PopupEntity(message, uid, args.User);
         Dirty(uid, component);
     }
 
@@ -51,7 +47,7 @@ public sealed partial class RRDSystem : EntitySystem
             return false;
 
         var location = args.ClickLocation.AlignWithClosestGridTile();
-        var locationMap = location.ToMap(EntityManager, _transform);
+        var locationMap = _transform.ToMapCoordinates(location);
         if (locationMap.MapId == MapId.Nullspace)
             return false;
 
@@ -60,6 +56,44 @@ public sealed partial class RRDSystem : EntitySystem
         var gridUid = location.EntityId;
         tileRef = _map.GetTileRef(gridUid, mapGrid, location);
         return true;
+    }
+
+    private List<TileRef> FloodFill(Entity<MapGridComponent, RoofComponent> map, MapCoordinates clickCoords, bool isPlacingRoof)
+    {
+        var tilesProcessed = 0;
+        var queue = new Queue<TileRef>();
+        var tiles = new List<TileRef>();
+        Vector2i[] directions = {new Vector2i(1,0), new Vector2i(-1,0), new Vector2i(0, 1), new Vector2i(0, -1)};
+        var startingTileRef = _map.GetTileRef(map, clickCoords);
+        queue.Enqueue(startingTileRef);
+        while (queue.Count > 0)
+        {
+            tilesProcessed += 1;
+            if (tilesProcessed > 441)
+                return [];
+            var tileRef = queue.Dequeue();
+            if (_roof.IsRooved(map, tileRef.GridIndices) && isPlacingRoof)
+                continue;
+            if (HasForcedRoof(new MapCoordinates(tileRef.GridIndices, clickCoords.MapId)) && !isPlacingRoof)
+                continue;
+            tiles.Add(tileRef);
+            foreach (var direction in directions)
+            {
+                var newRef = _map.GetTileRef(map,
+                    tileRef.GridIndices + direction);
+                if (!tiles.Contains(newRef) && !queue.Contains(newRef))
+                    queue.Enqueue(newRef);
+            }
+        }
+        return tiles;
+    }
+
+    public bool HasForcedRoof(MapCoordinates coords)
+    {
+        // TODO fix this without using this awkward offset
+        var coordsNew = new MapCoordinates(coords.Position + new Vector2(0.5f, 0.5f), coords.MapId);
+        var entities = _lookup.GetEntitiesIntersecting(coordsNew);
+        return _roofQuery.ResolveAll(entities, logMissing: false).Any();
     }
 
     //TODO move to an extension of SharedRoofSystem in _tc14 namespace
@@ -76,12 +110,15 @@ public sealed partial class RRDSystem : EntitySystem
         return roofsCount;
     }
 
-    public List<Vector2i> GetNearbyRoof(Vector2i index)
+    private static List<Vector2i> GetNearbyRoof(Vector2i index)
     {
+        // ReSharper disable once UseCollectionExpression
+        // does not work with sandboxing
         return new List<Vector2i>
             { index + Vector2i.Down, index + Vector2i.Left, index + Vector2i.Up, index + Vector2i.Right };
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterInteract(EntityUid uid, RRDComponent component, ref AfterInteractEvent args)
     {
         if (args.Handled || !args.CanReach)
@@ -106,22 +143,16 @@ public sealed partial class RRDSystem : EntitySystem
 
         var grid = (gridUid.Value, mapGrid, roofComp);
 
-        if (HasNearbyRoof(grid, tileRef.GridIndices) < 1 && component.IsPlacingRoof)
+        var tiles = FloodFill(grid, _transform.ToMapCoordinates(args.ClickLocation), component.IsPlacingRoof);
+        foreach (var tileRoof in tiles)
         {
-            _popup.PopupPredicted(Loc.GetString("rrd-no-nearby-roof"), uid, user);
-            return;
+            _roof.SetRoof(grid, tileRoof.GridIndices, component.IsPlacingRoof);
         }
-
-        if (!component.IsPlacingRoof && !_roof.IsRooved(grid, tileRef.GridIndices))
-        {
-            _popup.PopupPredicted(Loc.GetString("rrd-no-roof-to-remove"), uid, user);
-            return;
-        }
-        //TODO implement bearing roofs, disallowing people to just make floating pieces of roofing
-        _roof.SetRoof(grid, tileRef.GridIndices, component.IsPlacingRoof);
-        _audio.PlayPredicted(component.SuccessSound, uid, args.User);
+        if (tiles.Count != 0)
+            _audio.PlayPredicted(component.SuccessSound, uid, args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(EntityUid uid, RRDComponent component, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)

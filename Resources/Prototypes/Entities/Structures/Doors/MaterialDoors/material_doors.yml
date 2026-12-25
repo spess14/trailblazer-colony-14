@@ -51,6 +51,7 @@
   - type: Occluder
   - type: BlockWeather
   - type: PhysicalLockTarget # TC14 - keys and locks
+  - type: IsRoof # TC14 - doors provide roof
   - type: IconSmooth
     key: doors
   - type: PlacementReplacement

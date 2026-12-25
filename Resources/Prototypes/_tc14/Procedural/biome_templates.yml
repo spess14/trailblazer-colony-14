@@ -313,3 +313,10 @@
   - OrePlasma
   - OreUranium
   - OreSulfur
+
+- type: biomeTemplate
+  id: InfinitePlating
+  layers:
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: Plating
