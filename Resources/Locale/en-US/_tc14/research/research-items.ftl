@@ -2,6 +2,7 @@
 tc-research-training-name = Training
 tc-research-smithing-name = Smithing
 tc-research-nonlethal-name = Non-Lethals
+tc-research-lethal-name = Lethals
 
 # Medical
 tc-research-medicine-name = Medicine

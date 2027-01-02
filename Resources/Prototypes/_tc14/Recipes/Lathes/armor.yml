@@ -1,0 +1,6 @@
+- type: latheRecipe
+  id: ClothingOuterArmorBasic
+  result: ClothingOuterArmorBasic
+  materials:
+    Steel: 2500
+    Plastic: 200

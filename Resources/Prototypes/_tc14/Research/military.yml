@@ -39,3 +39,18 @@
   - Flash
   - Nightstick
   - RiotShield
+
+- type: researchEntry
+  points: 200
+  id: ResearchLethal
+  name: tc-research-lethal-name
+  discipline: DisciplineMilitary
+  iconPrototype: WeaponPistolMk58
+  gridLocation: 2,6
+  dependencies:
+  - ResearchNonLethal
+  unlockedRecipes:
+  - MagazinePistol
+  - WeaponPistolMk58
+  - ClothingOuterArmorBasic
+  - MagazineBoxPistol
